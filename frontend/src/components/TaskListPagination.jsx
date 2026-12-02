@@ -17,7 +17,7 @@ const TaskListPagination = ({
   totalPages,
 }) => {
   const generatePages = () => {
-    const pages = [];
+    const pages = []; // mảng chứa những thứ sẽ hiển thị, vd: [1, 2, 3, "...", 10]
 
     if (totalPages < 4) {
       // hiện toàn bộ
@@ -60,7 +60,7 @@ const TaskListPagination = ({
                 <PaginationEllipsis />
               ) : (
                 <PaginationLink
-                  isActive={p === page}
+                  isActive={p === page} // so sánh phần tử trong pages có bằng page hiện tại hay không
                   onClick={() => {
                     if (p !== page) handlePageChange(p);
                   }}

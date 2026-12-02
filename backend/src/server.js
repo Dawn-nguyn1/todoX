@@ -12,6 +12,9 @@ const PORT = process.env.PORT || 5001;
 
 //middleware
 app.use(express.json());
+
+//Hai port khác nhau nên được xem là khác origin.
+//  CORS nói với trình duyệt rằng origin http://localhost:5173 được phép gọi backend.
 app.use(cors({ origin: "http://localhost:5173" }));
 
 app.use("/api/tasks", tasksRouter);

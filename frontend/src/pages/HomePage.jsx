@@ -63,6 +63,7 @@ const HomePage = () => {
     }
   });
 
+  //lay task cua page hien tai
   const visibleTasks = filteredTasks.slice(
     (page - 1) * visibleTaskLimit,
     page * visibleTaskLimit

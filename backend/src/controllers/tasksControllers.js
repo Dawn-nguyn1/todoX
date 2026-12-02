@@ -1,36 +1,37 @@
 import Task from "../models/Task.js";
 
 export const getAllTasks = async (req, res) => {
-const { filter = "today" } = req.query;
-  const now = new Date();
-  let startDate;
+    const { filter = "today" } = req.query;
+    const now = new Date();
+    let startDate;
 
-  switch (filter) {
-    case "today": {
-      startDate = new Date(now.getFullYear(), now.getMonth(), now.getDate()); // 2025-08-24 00:00
-      break;
+    switch (filter) {
+        case "today": {
+            startDate = new Date(now.getFullYear(), now.getMonth(), now.getDate()); // 2025-08-24 00:00
+            break;
+        }
+        case "week": {
+            const mondayDate =
+                now.getDate() - (now.getDay() - 1) - (now.getDay() === 0 ? 7 : 0);
+            startDate = new Date(now.getFullYear(), now.getMonth(), mondayDate);
+            break;
+        }
+        case "month": {
+            startDate = new Date(now.getFullYear(), now.getMonth(), 1);
+            break;
+        }
+        case "all":
+        default: {
+            startDate = null;
+        }
     }
-    case "week": {
-      const mondayDate =
-        now.getDate() - (now.getDay() - 1) - (now.getDay() === 0 ? 7 : 0);
-      startDate = new Date(now.getFullYear(), now.getMonth(), mondayDate);
-      break;
-    }
-    case "month": {
-      startDate = new Date(now.getFullYear(), now.getMonth(), 1);
-      break;
-    }
-    case "all":
-    default: {
-      startDate = null;
-    }
-  }
 
+    //Nếu startDate có giá trị, chỉ lấy những task có createdAt lớn hơn hoặc bằng startDate.
     const query = startDate ? { createdAt: { $gte: startDate } } : {};
 
     try {
         const result = await Task.aggregate([
-            { $match: query },
+            { $match: query }, //chỉ các task dc lọc theo today, week... ở trên thì được đi tiếp
             {
                 $facet: {
                     tasks: [{ $sort: { createdAt: -1 } }],

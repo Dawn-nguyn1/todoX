@@ -13,9 +13,8 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { options } from "@/lib/data";
 
-const DateTimeFilter = () => {
+const DateTimeFilter = ({ dateQuery, setDateQuery }) => {
   const [open, setOpen] = React.useState(false);
-  const [dateQuery, setDateQuery] = React.useState("");
 
   return (
     <Popover
